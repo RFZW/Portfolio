@@ -31,6 +31,7 @@ export type SanityProject = {
   }[]
 
   order?: number
+  website?: string
 }
 
 export type Project = {
@@ -57,6 +58,7 @@ export type Project = {
 
   images: string[]
   videoUrl?: string
+  website?: string
 }
 
 export async function getProjects(): Promise<Project[]> {
@@ -75,7 +77,8 @@ export async function getProjects(): Promise<Project[]> {
       contributions,
       challenges,
       links,
-      media
+      media,
+      website
     }
   `)
 
@@ -104,6 +107,7 @@ export async function getProjects(): Promise<Project[]> {
       features: p.features,
       contributions: p.contributions,
       challenges: p.challenges,
+      website: p.website,
 
       links: p.links,
 

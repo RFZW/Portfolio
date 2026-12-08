@@ -151,5 +151,12 @@ export default defineType({
       title: "Order",
       type: "number",
     }),
+
+    defineField({
+  name: 'website',
+  title: 'Website',
+  type: 'url',
+  description: 'Enter the project website URL',
+})
   ],
 })

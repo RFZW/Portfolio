@@ -152,6 +152,22 @@ export default function ProjectDisplay({ project, mediaComments }: Props) {
         <p>{project.challenges}</p>
       </div>
 
+      {/* Website */}
+      {project.website && (
+  <div className="mb-8">
+    <h3 className="text-xl font-semibold mb-3 text-accent">Links</h3>
+
+    <a
+      href={project.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-accent underline hover:opacity-75 transition"
+    >
+      {project.website}
+    </a>
+  </div>
+)}
+
       {isOpen && (
         <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center" onClick={() => setIsOpen(false)}>
           {/* STOP click bubbling so image click doesn't close */}
