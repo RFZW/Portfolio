@@ -75,22 +75,36 @@ export default function ProjectsPageClient({ skills, projects, mediaComments }: 
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    const toolsParam = searchParams.get("tools")
+  // Get project ID from URL
+  const projectParam = searchParams.get("project")
 
-    if (toolsParam) {
-      const toolsArray = toolsParam.split(",")
+  if (projectParam) {
+    const matchingProject = projects.find(
+      p => p.id === projectParam
+    )
 
-      setFilters(prev => ({
-        ...prev,
-        tools: toolsArray
-      }))
-
-      setAppliedFilters(prev => ({
-        ...prev,
-        tools: toolsArray
-      }))
+    if (matchingProject) {
+      setSelectedProject(matchingProject)
     }
-  }, [searchParams])
+  }
+
+  // Get tools filter from URL
+  const toolsParam = searchParams.get("tools")
+
+  if (toolsParam) {
+    const toolsArray = toolsParam.split(",")
+
+    setFilters(prev => ({
+      ...prev,
+      tools: toolsArray
+    }))
+
+    setAppliedFilters(prev => ({
+      ...prev,
+      tools: toolsArray
+    }))
+  }
+}, [searchParams, projects])
 
   useEffect(() => {
     if (!selectedProject && filteredProjects.length > 0) {
